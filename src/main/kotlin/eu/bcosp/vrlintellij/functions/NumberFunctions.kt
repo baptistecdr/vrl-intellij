@@ -117,6 +117,21 @@ val numberFunctions = mapOf(
         ),
         returnTypes = setOf("string")
     ),
+    "log10" to VRLFunction(
+        name = "log10",
+        description = "Computes the base 10 logarithm of <code>value</code>.",
+        isFallible = true,
+        isPure = true,
+        arguments = listOf(
+            VRLFunctionArgument(
+                "value",
+                setOf("integer", "float"),
+                "The number to use to calculate the base 10 logarithm.",
+                true
+            )
+        ),
+        returnTypes = setOf("float", "error")
+    ),
     "mod" to VRLFunction(
         name = "mod",
         description = "Calculates the remainder of <code>value</code> divided by <code>modulus</code>.",
@@ -137,6 +152,27 @@ val numberFunctions = mapOf(
             )
         ),
         returnTypes = setOf("integer", "float", "error")
+    ),
+    "pow" to VRLFunction(
+        name = "pow",
+        description = "Raises <code>base</code> to the power of <code>exponent</code>.",
+        isFallible = true,
+        isPure = true,
+        arguments = listOf(
+            VRLFunctionArgument(
+                "base",
+                setOf("integer", "float"),
+                "The base.",
+                true
+            ),
+            VRLFunctionArgument(
+                "exponent",
+                setOf("integer", "float"),
+                "The exponent.",
+                true
+            )
+        ),
+        returnTypes = setOf("float", "error")
     ),
     "round" to VRLFunction(
         name = "round",
